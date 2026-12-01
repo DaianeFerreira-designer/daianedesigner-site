@@ -25,7 +25,7 @@ $homeScriptVersion = $homeScript[1];
   $socialTitle = $title ?? 'Daiane Ferreira — Web Designer';
   $socialDescription = $description ?? '';
   $socialUrl = $url ?? 'https://daianedesigner.com.br/';
-  $socialImage = $image ?? 'https://daianedesigner.com.br/assets/criacao-de-sites-profissionais-daiane-ferreira-desktop.webp';
+  $socialImage = $image ?? 'https://daianedesigner.com.br/assets/capa-compartilhamento-daiane-v1.jpg';
   $socialImageAlt = 'Criação de sites profissionais por Daiane Ferreira';
   ?>
 
@@ -37,9 +37,9 @@ $homeScriptVersion = $homeScript[1];
   <meta property="og:description" content="<?= htmlspecialchars($socialDescription, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:url" content="<?= htmlspecialchars($socialUrl, ENT_QUOTES, 'UTF-8') ?>">
   <meta property="og:image" content="<?= htmlspecialchars($socialImage, ENT_QUOTES, 'UTF-8') ?>">
-  <meta property="og:image:width" content="1920">
-  <meta property="og:image:height" content="1001">
-  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="<?= htmlspecialchars($socialImageAlt, ENT_QUOTES, 'UTF-8') ?>">
 
   <!-- Twitter / X -->
