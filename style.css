@@ -389,7 +389,7 @@ header.scrolled {
 /* Linha */
 .linhaLateral {
   display: block;
-  width: 380px;
+  width: 60%;
   height: 1px;
 
   background: var(--color-text);
@@ -11103,7 +11103,8 @@ footer .botoesFooter .cta,
 #analise-gratuita,
 footer#rodape {
     padding-block: 56px;
-  }
+  }
+
   #dobra3 .presencaDigital {
     min-height: 60vh;
     justify-content: space-between;
