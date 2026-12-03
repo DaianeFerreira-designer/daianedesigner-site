@@ -13016,6 +13016,12 @@ footer .textoAnimado span .charFooter {
     align-self: center;
   }
   #contato .faq { overflow-anchor: none; }
+  #oportunidades-perdidas .oportunidadesFinalTitulo { display: none; }
+  #oportunidades-perdidas .oportunidadesContinuacaoMobile { display: inline; font: inherit; color: inherit; }
+  #analise-gratuita .newsletterChamada,
+  #analise-gratuita .newsletterFraseFinal { font: inherit; color: inherit; }
+  #analise-gratuita .newsletterFraseFinal { white-space: nowrap; }
+  #analise-gratuita .privacidadeAnalise { font-size: 12px !important; }
   #sobre-daiane .textSeta { flex-direction: column; align-items: flex-end; }
   #sobre-daiane .designResultado {
     position: relative;
