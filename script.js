@@ -3630,7 +3630,11 @@ function iniciarProjetosDestaque() {
     secao.querySelector(".projetoAnterior").disabled = projetoAtual === 0;
     secao.querySelector(".projetoProximo").disabled = projetoAtual === TOTAL_PROJETOS - 1;
     projetoIndicadores.forEach((indicador, indice) => {
-      indicador.setAttribute("aria-pressed", String(indice === projetoAtual));
+      if (contexto.conditions.mobile) {
+        indicador.setAttribute("aria-pressed", String(indice === projetoAtual));
+      } else {
+        indicador.removeAttribute("aria-pressed");
+      }
     });
   }
   atualizarControles();
