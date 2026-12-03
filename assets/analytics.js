@@ -1,5 +1,6 @@
 (() => {
   const id = 'G-1G0ST76WVM';
+  const containerId = 'GTM-529PFZH3';
   const hosts = ['daianedesigner.com.br', 'www.daianedesigner.com.br'];
   if (location.protocol !== 'https:' || !hosts.includes(location.hostname)) return;
   if (window.daianeAnalyticsInitialized) return;
@@ -38,7 +39,10 @@
   function enableAnalytics() {
     enableClarity();
     window[disableKey] = false;
-    if (tagLoaded) return;
+    if (tagLoaded) {
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      return;
+    }
 
     tagLoaded = true;
     window.dataLayer = window.dataLayer || [];
@@ -59,6 +63,12 @@
     tag.async = true;
     tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.append(tag);
+
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    const container = document.createElement('script');
+    container.async = true;
+    container.src = 'https://www.googletagmanager.com/gtm.js?id=' + containerId;
+    document.head.append(container);
   }
 
   function setConsent(value) {
@@ -169,9 +179,9 @@
   banner.innerHTML = '<div class="cookies-resumo">'
     + '<span class="cookies-descricao">Este site usa cookies de medição com sua autorização. '
     + '<a href="/politica-de-cookies" target="_blank" rel="noopener noreferrer">Saiba mais</a>.</span>'
-    + '<div class="cookies-acoes"><button type="button" data-consent="accepted">Aceitar</button>'
+    + '<div class="cookies-acoes"><button type="button" data-open-preferences>Preferências</button>'
     + '<button type="button" data-consent="rejected">Recusar</button>'
-    + '<button type="button" data-open-preferences>Preferências</button></div></div>'
+    + '<button type="button" data-consent="accepted">Aceitar</button></div></div>'
     + '<div class="cookies-detalhes" hidden>'
     + '<button type="button" class="cookies-fechar" data-close-preferences aria-label="Fechar preferências de cookies">'
     + '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>'

@@ -2667,6 +2667,8 @@ function iniciarCarrosselServicos() {
     return;
   }
 
+  gsap.matchMedia().add({ mobile: "(max-width: 767px)", amplo: "(min-width: 768px)" }, contexto => {
+  const eventos = new AbortController();
   const spacing = 0.1;
 
   const ultimoIndice = cards.length - 1;
@@ -2790,6 +2792,23 @@ function iniciarCarrosselServicos() {
 
   renderizar();
 
+  if (contexto.conditions.mobile) {
+    const trocar = direcao => gsap.to(estado, {
+      posicao: gsap.utils.clamp(0, ultimoIndice, Math.round(estado.posicao) + direcao),
+      duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .45,
+      ease: "power2.inOut",
+      overwrite: true,
+      onUpdate: renderizar,
+    });
+    botaoAnterior?.addEventListener("click", () => trocar(-1), { signal: eventos.signal });
+    botaoProximo?.addEventListener("click", () => trocar(1), { signal: eventos.signal });
+    animarEntradasDirecionais([[cabecalho, { y: 30 }], [gallery, { y: 30 }]]);
+    return () => {
+      eventos.abort();
+      gsap.killTweensOf(estado);
+    };
+  }
+
   const animacaoScroll = gsap.timeline({
     paused: true,
   });
@@ -2902,18 +2921,19 @@ function iniciarCarrosselServicos() {
 
   botaoProximo?.addEventListener("click", () => {
     irParaCard(Math.round(estado.posicao) + 1);
-  });
+  }, { signal: eventos.signal });
 
   botaoAnterior?.addEventListener("click", () => {
     irParaCard(Math.round(estado.posicao) - 1);
-  });
+  }, { signal: eventos.signal });
 
+  const arrastes = [];
   if (typeof Draggable !== "undefined" && proxy) {
     let posicaoInicial = 0;
 
     let posicaoArraste = 0;
 
-    Draggable.create(proxy, {
+    arrastes.push(...Draggable.create(proxy, {
       type: "x",
 
       trigger: gallery,
@@ -2941,11 +2961,16 @@ function iniciarCarrosselServicos() {
       onDragEnd() {
         irParaCard(Math.round(posicaoArraste));
       },
-    });
+    }));
   }
 
   agendarRefreshNoQuadro();
   requestAnimationFrame(renderizar);
+  return () => {
+    eventos.abort();
+    arrastes.forEach(arraste => arraste.kill());
+  };
+  });
 }
 
 function iniciarValorPercebido() {
@@ -3401,6 +3426,8 @@ function iniciarProjetosDestaque() {
     return;
   }
 
+  gsap.matchMedia().add({ mobile: "(max-width: 767px)", amplo: "(min-width: 768px)" }, contexto => {
+  const eventos = new AbortController();
   let projetoAtual = 0;
 
   /* =========================================================
@@ -3438,6 +3465,7 @@ function iniciarProjetosDestaque() {
 
   projetoConteudos.forEach((conteudo, index) => {
     conteudo.classList.toggle("is-active", index === 0);
+    conteudo.inert = index !== 0;
   });
 
   /* =========================================================
@@ -3496,6 +3524,7 @@ function iniciarProjetosDestaque() {
 
     projetoConteudos.forEach((conteudo, index) => {
       conteudo.classList.toggle("is-active", index === novoIndex);
+      conteudo.inert = index !== novoIndex;
     });
 
     /* ANIMAÇÃO DA IMAGEM ANTERIOR */
@@ -3590,11 +3619,46 @@ function iniciarProjetosDestaque() {
     });
 
     projetoAtual = novoIndex;
+    atualizarControles();
   }
 
   /* =========================================================
      NAVEGACAO POR GESTO, PRESERVANDO O PIN E AS TRANSICOES
   ========================================================= */
+
+  function atualizarControles() {
+    secao.querySelector(".projetoAnterior").disabled = projetoAtual === 0;
+    secao.querySelector(".projetoProximo").disabled = projetoAtual === TOTAL_PROJETOS - 1;
+    projetoIndicadores.forEach((indicador, indice) => {
+      indicador.setAttribute("aria-pressed", String(indice === projetoAtual));
+    });
+  }
+  atualizarControles();
+  if (contexto.conditions.mobile) {
+    secao.querySelector(".projetoAnterior").addEventListener("click", () => ativarProjeto(Math.max(0, projetoAtual - 1)), { signal: eventos.signal });
+    secao.querySelector(".projetoProximo").addEventListener("click", () => ativarProjeto(Math.min(TOTAL_PROJETOS - 1, projetoAtual + 1)), { signal: eventos.signal });
+    projetoIndicadores.forEach((indicador, indice) => {
+      indicador.setAttribute("role", "button");
+      indicador.tabIndex = 0;
+      indicador.setAttribute("aria-label", "Ver projeto " + indicador.textContent.trim());
+      indicador.addEventListener("click", () => ativarProjeto(indice), { signal: eventos.signal });
+      indicador.addEventListener("keydown", evento => {
+        if (evento.key !== "Enter" && evento.key !== " ") return;
+        evento.preventDefault();
+        ativarProjeto(indice);
+      }, { signal: eventos.signal });
+    });
+    animarEntradasDirecionais([
+      [secao.querySelector(".projetosDestaqueTitulo"), { y: 30 }],
+      [secao.querySelector(".projetosDestaqueCorpo"), { y: 30 }],
+    ]);
+    return () => {
+      eventos.abort();
+      projetoIndicadores.forEach(indicador => {
+        ["role", "tabindex", "aria-label", "aria-pressed"].forEach(atributo => indicador.removeAttribute(atributo));
+      });
+    };
+  }
 
   let ultimaRoda = -Infinity;
   let rodaConsumida = false;
@@ -3679,13 +3743,13 @@ function iniciarProjetosDestaque() {
     if (rodaConsumida || agora < liberarTrocaEm) return;
     rodaConsumida = true;
     avancarProjeto(Math.sign(evento.deltaY));
-  }, { passive: false, capture: true });
+  }, { passive: false, capture: true, signal: eventos.signal });
 
   window.addEventListener("touchstart", evento => {
     toqueInicial = evento.touches.length === 1
       ? { x: evento.touches[0].clientX, y: evento.touches[0].clientY } : null;
     toqueConsumido = false;
-  }, { passive: true, capture: true });
+  }, { passive: true, capture: true, signal: eventos.signal });
 
   window.addEventListener("touchmove", evento => {
     if (!toqueInicial || evento.touches.length !== 1 || !podeNavegarProjetos(evento)) return;
@@ -3697,13 +3761,15 @@ function iniciarProjetosDestaque() {
     if (toqueConsumido || Math.abs(dy) < 24 || performance.now() < liberarTrocaEm) return;
     toqueConsumido = true;
     avancarProjeto(Math.sign(dy));
-  }, { passive: false, capture: true });
+  }, { passive: false, capture: true, signal: eventos.signal });
 
-  window.addEventListener("touchend", () => { toqueInicial = null; }, { passive: true });
-  window.addEventListener("touchcancel", () => { toqueInicial = null; }, { passive: true });
+  window.addEventListener("touchend", () => { toqueInicial = null; }, { passive: true, signal: eventos.signal });
+  window.addEventListener("touchcancel", () => { toqueInicial = null; }, { passive: true, signal: eventos.signal });
 
   // A primeira medição global já está agendada junto com as outras dobras.
   agendarRefreshNoQuadro();
+  return () => eventos.abort();
+  });
 }
 
 
@@ -3721,12 +3787,44 @@ function iniciarFaq() {
     resposta.setAttribute("aria-hidden", String(!aberto));
     resposta.inert = !aberto;
   }
+  let estabilizarPergunta;
+  let finalizacaoPergunta;
+  let perguntaEstavel;
+  let topoPergunta;
+  function manterPergunta() {
+    if (!perguntaEstavel) return;
+    const diferenca = perguntaEstavel.getBoundingClientRect().top - topoPergunta;
+    if (Math.abs(diferenca) < .5) return;
+    const destino = window.scrollY + diferenca;
+    if (window.lenis) window.lenis.scrollTo(destino, { immediate: true, force: true });
+    else window.scrollTo({ top: destino, behavior: "instant" });
+  }
   function recalcularScroll() {
+    const mobile = matchMedia("(max-width: 767px)").matches;
+    const posicao = window.scrollY;
     if (typeof ScrollTrigger !== "undefined") ScrollTrigger.refresh();
+    if (mobile) {
+      if (window.lenis) window.lenis.scrollTo(posicao, { immediate: true, force: true });
+      else window.scrollTo({ top: posicao, behavior: "instant" });
+      manterPergunta();
+    }
   }
   itens.forEach(item => {
     const pergunta = item.querySelector(".faqPergunta");
     pergunta.addEventListener("click", () => {
+      if (matchMedia("(max-width: 767px)").matches) {
+        if (estabilizarPergunta) gsap.ticker.remove(estabilizarPergunta);
+        finalizacaoPergunta?.kill();
+        perguntaEstavel = pergunta;
+        topoPergunta = pergunta.getBoundingClientRect().top;
+        estabilizarPergunta = manterPergunta;
+        gsap.ticker.add(estabilizarPergunta);
+        finalizacaoPergunta = gsap.delayedCall(reduzir ? 0 : .5, () => {
+          gsap.ticker.remove(estabilizarPergunta);
+          recalcularScroll();
+          perguntaEstavel = null;
+        });
+      }
       const abrir = !item.classList.contains("ativo");
       itens.forEach(outro => atualizar(outro, outro === item && abrir));
       if (reduzir) requestAnimationFrame(recalcularScroll);
@@ -3734,7 +3832,7 @@ function iniciarFaq() {
   });
   // Recalcula as dobras seguintes depois que a resposta termina de abrir/fechar.
   faq.addEventListener("transitionend", evento => {
-    if (evento.target.classList.contains("faqResposta") && evento.propertyName === "grid-template-rows") recalcularScroll();
+    if (!matchMedia("(max-width: 767px)").matches && evento.target.classList.contains("faqResposta") && evento.propertyName === "grid-template-rows") recalcularScroll();
   });
 }
 iniciarFaq();
