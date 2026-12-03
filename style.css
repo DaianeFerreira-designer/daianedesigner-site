@@ -11826,7 +11826,7 @@ footer .analytics-preferencias {
   .dobra04 .textoIcon { width: 100%; padding-inline: 2.5rem; }
 }
 
-@media (390px <= width < 768px) {
+@media (max-width: 767px) {
   .dobra04 { min-height: 0; }
   .dobra04 .slider {
     min-height: 0 !important;
@@ -11902,7 +11902,7 @@ footer .analytics-preferencias {
   #valor-percebido .presencaValor h2 { max-width: 23.4375rem; }
 }
 
-@media (390px <= width < 768px) {
+@media (max-width: 767px) {
   #valor-percebido.df-colunas-container {
     display: flex;
     flex-direction: column;
@@ -11995,13 +11995,12 @@ footer .analytics-preferencias {
 }
 
 /* Dobra07 mobile: cards no fluxo, revelados de baixo para cima. */
-@media (390px <= width < 768px) {
+@media (max-width: 767px) {
   #valorPercebido {
     height: auto;
     min-height: 0;
     background-color: var(--color-dark);
-    /* Compensa a margem negativa da transicao antiga sem alterar Projetos. */
-    margin-bottom: 100svh;
+    margin-bottom: 0;
   }
   #valorPercebido { row-gap: 2rem; }
   #valorPercebido .valorTitulo { gap: 1.5rem; }
@@ -12104,7 +12103,7 @@ footer .analytics-preferencias {
   #beneficios-presenca > h2::after { margin-inline: auto; }
 }
 
-@media (390px <= width < 768px) {
+@media (max-width: 767px) {
   #beneficios-presenca {
     height: auto;
     min-height: 0;
@@ -12743,7 +12742,7 @@ footer .textoAnimado span .charFooter {
   #protocolo-criacao #protocolo-titulo { font-size: 1.375rem !important; text-align: center; }
   #protocolo-criacao .protocoloDescricao { text-align: center; }
 }
-@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   #protocolo-criacao .protocoloJanela { overflow: visible; }
   #protocolo-criacao .protocoloLinhaTempo { width: 100%; height: auto; }
   #protocolo-criacao .protocoloLista { grid-template-columns: 1fr; height: auto; gap: 2rem; }
@@ -12970,25 +12969,30 @@ footer .textoAnimado span .charFooter {
     padding-bottom: 40px;
   }
   #servicos-detalhados .gallery { flex: none; min-height: 490px; }
-  #valor-percebido { margin-top: 0; }
+  #valor-percebido.df-colunas-container { height: auto; min-height: 0; margin-top: 0; padding-block: 40px; }
+  .dobra04 { min-height: 0; }
+  .dobra04 > .slider { height: auto; min-height: 0 !important; margin-bottom: 0; }
+  .dobra04 > .slider > .continueRolando,
+  #valorPercebido > .continueRolando { display: none; }
+  #protocolo-criacao.protocoloCriacao { height: auto; min-height: 0; }
+  #protocolo-criacao .protocoloLista { margin: 0; padding: 0; }
+  #protocolo-criacao .protocoloEtapa { height: auto; min-height: 8rem; }
+  #protocolo-criacao .protocoloMarca { top: 2.5rem; }
+  #protocolo-criacao .protocoloDetalhes { padding-block: 1rem; }
+  #protocolo-criacao > .continueRolando { display: none; }
   #servicos-detalhados .continueRolando,
   #portfolio > .continueRolando { display: none; }
   #portfolio.projetosDestaque { height: auto; min-height: 0; margin-top: 0; }
   #portfolio .projetosDestaqueInner { height: auto; overflow: visible; }
-  #portfolio .projetosControles { display: flex; gap: 12px; margin-top: 24px; }
-  #portfolio .projetosControles button {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 44px;
-    border: 1px solid var(--color-text);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--color-text);
-    font-size: 24px;
-    cursor: pointer;
+  #portfolio .projetosControles {
+    display: flex;
+    position: static;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 24px;
+    inset: auto;
+    transform: none;
   }
-  #portfolio .projetosControles button:disabled { opacity: .35; cursor: default; }
   #portfolio .projetoIndicador { padding-block: 12px; cursor: pointer; }
   #portfolio .projetoIndicador:focus-visible,
   #portfolio .projetosControles button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }

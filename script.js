@@ -2486,6 +2486,10 @@ function iniciarSlidersDobra04() {
     maior: "(min-width: 768px)",
   }, (contexto) => {
   const mobile = contexto.conditions.mobile;
+  if (mobile) {
+    gsap.set(paineis, { clearProps: "transform,opacity,visibility,marginBottom" });
+    return;
+  }
   const margensOriginais = paineis.map(painel => painel.style.marginBottom);
 
   const PAUSA_VIEWPORT = 0.38;
@@ -3383,8 +3387,8 @@ function iniciarValorPercebido() {
     if (config.secao?.id === "valorPercebido") {
       gsap.matchMedia().add({
         tablet: "(min-width: 768px) and (max-width: 1200px)",
-        mobile: "(min-width: 390px) and (max-width: 767px)",
-        original: "(max-width: 389px), (min-width: 1201px)",
+        mobile: "(max-width: 767px)",
+        original: "(min-width: 1201px)",
       }, (contexto) => animarSecao(config, contexto.conditions.tablet, contexto.conditions.mobile));
     } else if (config.secao?.id === "beneficios-presenca") {
       gsap.matchMedia().add({
@@ -5049,7 +5053,8 @@ function iniciarTextosDobra06() {
   if (!secao || typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
   if (secao.dataset.textosInit === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   secao.dataset.textosInit = "true";
-  const preparar = () => {
+  const preparar = () => gsap.matchMedia().add({ mobile: "(max-width: 767px)", amplo: "(min-width: 768px)" }, contexto => {
+    const mobile = contexto.conditions.mobile;
     // Modelo heroTimeline de Copy motion: blocos legíveis em uma sequência única.
     const timeline = gsap.timeline({ paused: true, defaults: { duration: .75, ease: "power3.out" } });
     timeline
@@ -5062,17 +5067,17 @@ function iniciarTextosDobra06() {
     ScrollTrigger.create({
       id: "dobra06",
       trigger: secao,
-      start: "top top",
-      end: "+=120%",
+      start: mobile ? "top 85%" : "top top",
+      end: mobile ? "bottom 65%" : "+=120%",
       animation: timeline,
-      pin: true,
-      pinSpacing: true,
+      pin: !mobile,
+      pinSpacing: !mobile,
       scrub: .5,
       anticipatePin: 1,
       invalidateOnRefresh: true,
     });
     agendarRefreshNoQuadro(true);
-  };
+  });
   preparar();
 }
 
@@ -5340,11 +5345,32 @@ function iniciarProtocoloCriacao() {
     contagem.textContent = String(indice + 1).padStart(2, "0");
   }
   marcarFase(0);
-  media.add({ compacto: "(max-width: 1023px)", desktop: "(min-width: 1024px)", calmo: "(prefers-reduced-motion: reduce)" }, contexto => {
+  media.add({ celular: "(max-width: 767px)", compacto: "(max-width: 1023px)", desktop: "(min-width: 1024px)", calmo: "(prefers-reduced-motion: reduce)" }, contexto => {
     const compacto = contexto.conditions.compacto;
     if (contexto.conditions.calmo) {
       gsap.set(progresso, { scaleX: 1 });
       etapas.forEach(etapa => etapa.classList.add("concluida"));
+      return;
+    }
+    if (contexto.conditions.celular) {
+      gsap.set(progresso, { scaleX: 1 });
+      gsap.set(trilho, { x: 0 });
+      animarEntradasDirecionais([
+        [secao.querySelector(".protocoloCabecalho"), { y: 30 }],
+      ]);
+      etapas.forEach((etapa, indice) => {
+        gsap.fromTo(etapa.querySelectorAll(".protocoloMarca, .protocoloDetalhes"),
+          { y: 28, autoAlpha: 0 },
+          {
+            y: 0, autoAlpha: 1, duration: .65, stagger: .1, ease: "power3.out",
+            scrollTrigger: {
+              trigger: etapa, start: "top 88%", toggleActions: "play none none reverse",
+              onEnter: () => marcarFase(indice),
+              onEnterBack: () => marcarFase(indice),
+            },
+          },
+        );
+      });
       return;
     }
     const cabecalho = secao.querySelectorAll(".protocoloLegenda, h2, .protocoloDescricao");
