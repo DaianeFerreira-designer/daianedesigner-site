@@ -11826,7 +11826,7 @@ footer .analytics-preferencias {
   .dobra04 .textoIcon { width: 100%; padding-inline: 2.5rem; }
 }
 
-@media (max-width: 767px) {
+@media (390px <= width < 768px) {
   .dobra04 { min-height: 0; }
   .dobra04 .slider {
     min-height: 0 !important;
@@ -12970,14 +12970,23 @@ footer .textoAnimado span .charFooter {
   }
   #servicos-detalhados .gallery { flex: none; min-height: 490px; }
   #valor-percebido.df-colunas-container { height: auto; min-height: 0; margin-top: 0; padding-block: 40px; }
-  .dobra04 { min-height: 0; }
-  .dobra04 > .slider { height: auto; min-height: 0 !important; margin-bottom: 0; }
-  .dobra04 > .slider > .continueRolando,
   #valorPercebido > .continueRolando { display: none; }
   #protocolo-criacao.protocoloCriacao { height: auto; min-height: 0; }
   #protocolo-criacao .protocoloLista { margin: 0; padding: 0; }
   #protocolo-criacao .protocoloEtapa { height: auto; min-height: 8rem; }
   #protocolo-criacao .protocoloMarca { top: 2.5rem; }
+  #protocolo-criacao .protocoloTrilho {
+    display: block;
+    top: 2.5rem;
+    left: 2.625rem;
+    right: auto;
+    width: 2px;
+    background: rgba(248, 184, 138, .3);
+  }
+  #protocolo-criacao .protocoloTrilho > img { display: none; }
+  #protocolo-criacao .protocoloProgresso {
+    background: linear-gradient(180deg, #f8b88a, #ff6c00);
+  }
   #protocolo-criacao .protocoloDetalhes { padding-block: 1rem; }
   #protocolo-criacao > .continueRolando { display: none; }
   #servicos-detalhados .continueRolando,
@@ -13007,4 +13016,14 @@ footer .textoAnimado span .charFooter {
     align-self: center;
   }
   #contato .faq { overflow-anchor: none; }
+  #sobre-daiane .textSeta { flex-direction: column; align-items: flex-end; }
+  #sobre-daiane .designResultado {
+    position: relative;
+    width: 100%;
+    padding-inline: 14px;
+  }
+  #sobre-daiane .designResultado p { flex: none; width: 100%; }
+  #sobre-daiane .designResultado p span { display: block; white-space: nowrap; font: inherit; color: inherit; }
+  #sobre-daiane .designResultado p span:first-child { padding-right: 34px; }
+  #sobre-daiane .designResultado .brilhar { position: absolute; top: 16px; right: 14px; }
 }

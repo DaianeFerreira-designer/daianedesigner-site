@@ -2486,10 +2486,6 @@ function iniciarSlidersDobra04() {
     maior: "(min-width: 768px)",
   }, (contexto) => {
   const mobile = contexto.conditions.mobile;
-  if (mobile) {
-    gsap.set(paineis, { clearProps: "transform,opacity,visibility,marginBottom" });
-    return;
-  }
   const margensOriginais = paineis.map(painel => painel.style.marginBottom);
 
   const PAUSA_VIEWPORT = 0.38;
@@ -5347,13 +5343,33 @@ function iniciarProtocoloCriacao() {
   marcarFase(0);
   media.add({ celular: "(max-width: 767px)", compacto: "(max-width: 1023px)", desktop: "(min-width: 1024px)", calmo: "(prefers-reduced-motion: reduce)" }, contexto => {
     const compacto = contexto.conditions.compacto;
-    if (contexto.conditions.calmo) {
+    if (contexto.conditions.calmo && !contexto.conditions.celular) {
       gsap.set(progresso, { scaleX: 1 });
       etapas.forEach(etapa => etapa.classList.add("concluida"));
       return;
     }
     if (contexto.conditions.celular) {
-      gsap.set(progresso, { scaleX: 1 });
+      const linha = secao.querySelector(".protocoloTrilho");
+      const medirLinha = () => gsap.set(linha, {
+        height: etapas[etapas.length - 1].offsetTop - etapas[0].offsetTop,
+      });
+      medirLinha();
+      if (contexto.conditions.calmo) {
+        gsap.set(progresso, { scaleX: 1, scaleY: 1 });
+        etapas.forEach(etapa => etapa.classList.add("concluida"));
+        ScrollTrigger.create({ trigger: linha, onRefreshInit: medirLinha });
+        return;
+      }
+      gsap.fromTo(progresso,
+        { scaleX: 1, scaleY: 0, transformOrigin: "center top" },
+        {
+          scaleY: 1, ease: "none",
+          scrollTrigger: {
+            trigger: linha, start: "top 70%", end: "bottom 70%", scrub: .5,
+            invalidateOnRefresh: true, onRefreshInit: medirLinha,
+          },
+        },
+      );
       gsap.set(trilho, { x: 0 });
       animarEntradasDirecionais([
         [secao.querySelector(".protocoloCabecalho"), { y: 30 }],
