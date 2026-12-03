@@ -23,6 +23,7 @@
   --divisor-gap: 16px;
 }
 
+/* As fontes completas complementam os arquivos latinos sem repetir seus caracteres. */
 @font-face {
   font-family: "Work Sans";
   src:
@@ -32,6 +33,7 @@
   font-weight: 300;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02FF, U+0370-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2200-10FFFF;
 }
 
 @font-face {
@@ -44,6 +46,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02FF, U+0370-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2200-10FFFF;
 }
 
 @font-face {
@@ -56,6 +59,7 @@
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02FF, U+0370-1FFF, U+2070-20AB, U+20AD-2121, U+2123-218F, U+2200-10FFFF;
 }
 
 @font-face {
