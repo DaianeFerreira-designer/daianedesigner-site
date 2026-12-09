@@ -17,10 +17,10 @@ $projects = [
         'https://portfolio.daianeferreira.com.br/lumio/',
 
     'nutricao-executiva' =>
-        'https://portfolio.daianeferreira.com.br/bio-nutricao-executiva/',
+        'https://projetos.daianedesigner.com.br/nutricao-executiva',
 
     'trafego-turbo' =>
-        'https://portfolio.daianeferreira.com.br/trafegoturbo/',
+        'https://projetos.daianedesigner.com.br/turbo',
 ];
 
 $project = is_string($_GET['project'] ?? null)
